@@ -122,10 +122,11 @@ def run_live_check(youtube_api, bluesky_client):
     last_live_check = registry.getValue('last_live_check', None)
     if last_live_check is None:
         last_live_check = datetime.now(UTC)
-        registry.setValue('last_live_check', datetime.now(UTC))
+        registry.setValue('last_live_check', last_live_check.isoformat())
     else:
         last_live_check = datetime.fromisoformat(last_live_check)
 
+    print(f'Last live check: {last_live_check}')
     if datetime.now(UTC) - last_live_check < timedelta(seconds=LIVE_CHECK_INTERVAL):
         return
 
@@ -138,6 +139,8 @@ def run_live_check(youtube_api, bluesky_client):
         print('Failed to run YouTube search:')
         print(e)
         return
+    finally:
+        registry.setValue('last_live_check', datetime.now(UTC).isoformat())
 
     if live_url is not None:
         if LAST_LIVE_URL is None:
