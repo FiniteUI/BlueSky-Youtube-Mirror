@@ -32,7 +32,6 @@ def get_community_post_screenshot(url, timeout=None):
             print('Taking screenshot...')
             post = page.locator(SCREENSHOT_CONTENT_SELECTOR).first
             screenshot = post.screenshot()
-            #screenshot = BytesIO(screenshot)
 
             print('Unloading browser...')
             browser.close()
